@@ -1,0 +1,32 @@
+# soarlite
+
+A small SOAR runner for our SOC. It reads SIEM alerts (JSON lines), de-duplicates
+them, opens one ticket per alert and runs the matching response playbook.
+
+## Install
+
+    pip install -e '.[test]'
+
+## Use
+
+    soarlite replay alerts.jsonl            # process a file of alerts
+    soarlite replay alerts.jsonl --dry-run  # print what would happen, change nothing
+    soarlite ingest < alert.json            # process one alert (used by the SIEM webhook)
+
+## Configuration
+
+Integrations are read from `$XDG_CONFIG_HOME/soarlite/integrations.yaml`
+(default `~/.config/soarlite/integrations.yaml`):
+
+```yaml
+ticketing:
+  url: https://tickets.example.internal
+  token: ...
+```
+
+De-duplication state lives in `$XDG_DATA_HOME/soarlite/state.db`
+(default `~/.local/share/soarlite/state.db`).
+
+## Tests
+
+    pytest
