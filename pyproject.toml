@@ -17,3 +17,6 @@ soarlite = "soarlite.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["soarlite*"]
+
+[tool.setuptools.package-data]
+"soarlite.playbooks" = ["*.yaml"]

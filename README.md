@@ -22,7 +22,16 @@ Integrations are read from `$XDG_CONFIG_HOME/soarlite/integrations.yaml`
 ticketing:
   url: https://tickets.example.internal
   token: ...
+mail:
+  url: https://mailgw.example.internal
+  token: ...
 ```
+
+## Playbooks
+
+Playbooks live in `soarlite/playbooks/*.yaml`. Each one matches alerts by rule
+prefix and lists steps; every step names an action from `soarlite/actions/`.
+Actions are registered with `@action`, which makes them respect `--dry-run`.
 
 De-duplication state lives in `$XDG_DATA_HOME/soarlite/state.db`
 (default `~/.local/share/soarlite/state.db`).

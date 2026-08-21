@@ -1,0 +1,7 @@
+name: phishing-triage
+match: "phish."
+steps:
+  - action: quarantine_email
+    params: {message_id: "{alert.message_id}"}
+  - action: notify
+    params: {ticket: "{ticket}", text: "Email {alert.message_id} quarantined; reporter {alert.user}"}

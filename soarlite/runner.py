@@ -1,4 +1,4 @@
-"""Process alerts: de-duplicate, open a ticket."""
+"""Process alerts: de-duplicate, open a ticket, run the matching playbook."""
 from dataclasses import dataclass, field
 
 
@@ -35,4 +35,10 @@ def process_alert(alert, ctx):
         ticket_id = ctx.ticketing.create(_title(alert), alert.get("message", ""), alert.get("severity", "medium"))
         ctx.say(f"opened ticket {ticket_id}: {_title(alert)}")
     ctx.store.mark(key, ticket_id)
+
+    from soarlite.playbook import match, run_playbook
+
+    book = match(alert)
+    if book:
+        run_playbook(book, alert, ticket_id, ctx)
     return ticket_id
