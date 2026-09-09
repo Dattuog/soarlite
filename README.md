@@ -25,6 +25,9 @@ ticketing:
 mail:
   url: https://mailgw.example.internal
   token: ...
+firewall:
+  url: https://fw-gw.example.internal
+  token: ...
 ```
 
 ## Playbooks
@@ -32,6 +35,8 @@ mail:
 Playbooks live in `soarlite/playbooks/*.yaml`. Each one matches alerts by rule
 prefix and lists steps; every step names an action from `soarlite/actions/`.
 Actions are registered with `@action`, which makes them respect `--dry-run`.
+Actions ported from the v1 scripts use `@legacy_action`, which adapts the old
+`fn(ctx, params)` signature.
 
 De-duplication state lives in `$XDG_DATA_HOME/soarlite/state.db`
 (default `~/.local/share/soarlite/state.db`).

@@ -44,3 +44,24 @@ def names():
 
 def _load_builtin_actions():
     import soarlite.actions  # noqa: F401  (registers on import)
+
+
+def legacy_action(name):
+    """Register an action ported from the v1 scripts.
+
+    v1 actions take ``fn(ctx, params)`` with a single params dict instead of
+    keyword arguments; this adapter lets them run unchanged inside playbooks.
+    """
+
+    def deco(fn):
+        def run(ctx, **params):
+            if ctx.dry_run:
+                ctx.say(f"[dry-run] {name} {_fmt(params)}")
+            return fn(ctx, dict(params))
+
+        run.__name__ = fn.__name__
+        run.__doc__ = fn.__doc__
+        _ACTIONS[name] = run
+        return fn
+
+    return deco

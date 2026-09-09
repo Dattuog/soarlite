@@ -22,3 +22,7 @@ def test_dry_run_performs_no_actions(ctx, monkeypatch):
                    "message_id": "<abc@x>", "user": "a.rao"}, ctx)
     assert called == []
     assert any(line.startswith("[dry-run] quarantine_email") for line in ctx.log)
+
+
+def test_bruteforce_alert_matches_brute_force():
+    assert match({"rule": "auth.bruteforce"})["name"] == "brute-force"

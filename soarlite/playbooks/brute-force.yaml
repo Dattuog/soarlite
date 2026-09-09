@@ -1,0 +1,9 @@
+name: brute-force
+match: "auth.bruteforce"
+steps:
+  - action: enrich_ip
+    params: {ip: "{alert.src_ip}"}
+  - action: block_ip
+    params: {ip: "{alert.src_ip}", reason: "brute force against {alert.host}", ttl_hours: 24}
+  - action: notify
+    params: {ticket: "{ticket}", text: "Blocked {alert.src_ip} for 24h"}
