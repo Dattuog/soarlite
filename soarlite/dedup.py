@@ -5,7 +5,9 @@ from pathlib import Path
 
 
 def dedup_key(alert):
-    parts = [alert.get("rule", ""), alert.get("host", ""), alert.get("src_ip", "")]
+    # event time is part of the key so an alert that fires again after its
+    # ticket was closed gets a fresh ticket instead of being swallowed
+    parts = [alert.get("rule", ""), alert.get("host", ""), alert.get("src_ip", ""), str(alert.get("ts", ""))]
     return hashlib.sha1("|".join(parts).encode()).hexdigest()
 
 
